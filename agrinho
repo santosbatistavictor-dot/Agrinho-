@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mundo da IA</title>
+    <style>
+        /* ==========================================================================
+           1. ESTILOS (CSS)
+           ========================================================================== */
+        
+        /* Variáveis de Cores (Tema Claro/Escuro) */
+        :root {
+            --bg-color: #f4f7f6;
+            --text-color: #333333;
+            --card-bg: #ffffff;
+            --accent-color: #007bff;
+            --footer-bg: #1a1a1a;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #121212;
+            --text-color: #f4f7f6;
+            --card-bg: #1e1e1e;
+            --accent-color: #00d2ff;
+            --footer-bg: #000000;
+        }
+
+        /* Estilos Gerais */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background-color: var(--card-bg);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        #theme-toggle, #insight-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            background-color: var(--accent-color);
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: opacity 0.2s;
+        }
+
+        #theme-toggle:hover, #insight-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* Conteúdo Principal */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .cards-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            padding: 20px;
+            border-radius: 8px;
+            width: 280px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .interactive {
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 20px;
+        }
+
+        #insight-text {
+            margin-top: 15px;
+            font-style: italic;
+            font-size: 18px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: var(--footer-bg);
+            color: #ffffff;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==========================================================================
+       2. ESTRUTURA (HTML)
+       ========================================================================== -->
+    <header>
+        <div class="logo">Portal IA</div>
+        <button id="theme-toggle">Alternar Tema</button>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>O Futuro da Inteligência Artificial</h1>
+            <p>Explore o impacto da tecnologia que está moldando a nossa sociedade.</p>
+        </section>
+
+        <section class="cards-container">
+            <div class="card">
+                <h3>IA Generativa</h3>
+                <p>Criação automática de textos, imagens, códigos e músicas a partir de comandos simples.</p>
+            </div>
+            <div class="card">
+                <h3>Machine Learning</h3>
+                <p>Algoritmos que aprendem com dados históricos para fazer previsões e tomar decisões.</p>
+            </div>
+            <div class="card">
+                <h3>Automação</h3>
+                <p>Sistemas inteligentes que realizam tarefas repetitivas com precisão extrema.</p>
+            </div>
+        </section>
+
+        <section class="interactive">
+            <h2>Gere um Insight de IA</h2>
+            <button id="insight-btn">Clique Aqui</button>
+            <p id="insight-text">Clique no botão para ver um fato sobre IA.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Portal IA. Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- ==========================================================================
+       3. INTERATIVIDADE (JAVASCRIPT)
+       ========================================================================== -->
+    <script>
+        // Alternador de Tema Escuro/Claro
+        const themeToggle = document.getElementById('theme-toggle');
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            if (currentTheme === 'dark') {
+                document.documentElement.removeAttribute('data-theme');
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        });
+
+        // Gerador de Insights Aleatórios
+        const insights = [
+            "A IA pode analisar dados médicos mais rápido que humanos.",
+            "Modelos de linguagem modernos usam bilhões de parâmetros.",
+            "A IA ajuda astrônomos a descobrirem novos planetas fora do sistema solar.",
+            "Redes neurais artificiais são inspiradas no cérebro humano."
+        ];
+
+        const insightBtn = document.getElementById('insight-btn');
+        const insightText = document.getElementById('insight-text');
+
+        insightBtn.addEventListener('click', () => {
+            const randomIndex = Math.floor(Math.random() * insights.length);
+            insightText.textContent = insights[randomIndex];
+        });
+    </script>
+</body>
+</html>
